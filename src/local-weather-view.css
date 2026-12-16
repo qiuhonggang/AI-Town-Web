@@ -1,0 +1,24 @@
+.local-weather {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  max-width: calc(100% - 125px);
+  padding: 6px 9px;
+  border: 1px solid #617e72;
+  border-radius: 4px;
+  background: #132322e8;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #d8e8dd;
+  pointer-events: none;
+}
+.local-weather[hidden] { display: none; }
+.local-weather strong { color: #f0ebd4; }
+@media (max-width: 560px) {
+  .local-weather { top: 9px; right: 9px; padding: 5px 7px; font-size: 10px; }
+}

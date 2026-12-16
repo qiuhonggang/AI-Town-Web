@@ -1,0 +1,80 @@
+.atlas-mini {
+  position: absolute;
+  bottom: 51px;
+  left: 14px;
+  display: flex;
+  gap: 5px;
+  align-items: flex-end;
+  z-index: 3;
+}
+.atlas-jump, .atlas-turn {
+  border: 1px solid #84a69b;
+  background: #152a2aeb;
+  color: #deecda;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 2px 12px #0b191840;
+}
+.atlas-jump {
+  position: relative;
+  display: block;
+  width: clamp(76px, 9vw, 116px);
+  aspect-ratio: 1;
+  padding: 3px;
+}
+.atlas-image { display: block; width: 100%; height: 100%; border-radius: 2px; image-rendering: pixelated; }
+.atlas-scale {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  width: calc((100% - 6px) * var(--atlas-scale-fraction));
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  color: #fff4d6;
+  font: 650 9px/1 system-ui, sans-serif;
+  white-space: nowrap;
+  text-align: left;
+  text-shadow: 0 1px 2px #081510, 0 0 3px #081510;
+  pointer-events: none;
+}
+.atlas-scale::before, .atlas-scale::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 3px;
+  background: currentColor;
+}
+.atlas-scale::before { left: 0; }
+.atlas-scale::after { right: 0; }
+.atlas-turn { width: 30px; height: 30px; font-size: 19px; }
+.atlas-jump:hover, .atlas-turn:hover { border-color: #f6cd85; }
+.map-regions { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.map-pin-leader { position: absolute; height: 1px; background: #cedab28c; transform-origin: left; pointer-events: none; }
+.map-region {
+  z-index: 1;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid #a6b2a17a;
+  border-radius: 4px;
+  color: #f5f2dd;
+  font-size: 12px;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  background: #162b2beb;
+  box-shadow: 0 3px 10px #101c1e5c;
+  cursor: pointer;
+}
+.map-region::before { content: '•'; margin-right: 5px; color: #b3d2ba; }
+.map-region[data-district="village"]::before { color: #ffd188; }
+.map-region:hover { border-color: #e4be7b; }
+.scene-canvas.is-building { cursor: crosshair; }
+.view-stage .scene-canvas.is-orbiting { cursor: move; }
+@media (max-width: 580px) {
+  .atlas-mini { left: 9px; bottom: 42px; }
+  .atlas-turn { min-width: 31px; min-height: 31px; }
+  .map-region { font-size: 10px; min-height: 26px; padding: 3px 5px; }
+}
